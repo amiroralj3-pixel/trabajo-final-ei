@@ -1,3 +1,40 @@
-src="grafico1_churn_contrato.png"
-src="grafico2_cargos_churn.png"
-src="grafico3_tenure_total.png"
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Trabajo Final - Fundamentos de Ciencia de Datos | ISIL</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #222; }
+    h1, h2 { color: #0b4f6c; }
+    img { max-width: 100%; border: 1px solid #ddd; border-radius: 6px; margin: 12px 0; }
+    .card { background: #f4f7f9; padding: 15px 20px; border-left: 4px solid #0b4f6c; margin: 20px 0; }
+    footer { margin-top: 40px; font-size: 0.9em; color: #555; border-top: 1px solid #ddd; padding-top: 15px; }
+  </style>
+</head>
+<body>
+  <h1>Análisis de Cancelación de Clientes (Telco Customer Churn)</h1>
+  <p><strong>Curso:</strong> Fundamentos de Ciencia de Datos – ISIL (2026-20)</p>
+
+  <div class="card">
+    <p><strong>Pregunta principal:</strong> ¿Qué factores de contrato, antigüedad y cargos mensuales explican con mayor fuerza la cancelación (churn) de clientes?</p>
+    <p><strong>Limpieza:</strong> 7,043 registros iniciales → 7,032 registros limpios tras eliminar 11 valores faltantes (NA) en <code>TotalCharges</code>.</p>
+    <p><strong>Correlación clave:</strong> Antigüedad (<code>tenure</code>) vs. cargos totales (<code>TotalCharges</code>): <strong>r = 0.8259</strong>.</p>
+  </div>
+
+  <h2>1. Tasa de cancelación por tipo de contrato</h2>
+  <img src="grafico1_churn_contrato.png" alt="Churn por tipo de contrato">
+  <p>Los contratos mes a mes concentran el mayor porcentaje de fuga frente a los contratos anuales y bianuales.</p>
+
+  <h2>2. Cargos mensuales según estado de cancelación</h2>
+  <img src="grafico2_cargos_churn.png" alt="Cargos mensuales por Churn">
+  <p>Los clientes que cancelan tienden a ubicarse en rangos de cargos mensuales más altos.</p>
+
+  <h2>3. Antigüedad vs. cargos totales</h2>
+  <img src="grafico3_tenure_total.png" alt="Antigüedad vs cargos totales">
+  <p>Existe una correlación positiva fuerte (r = 0.8259); retener al cliente en los primeros meses protege el ingreso acumulado.</p>
+
+  <footer>
+    <p>Fuente: IBM Telco Customer Churn (Kaggle). Resultados generados con R (<code>tidyverse</code> y <code>ggplot2</code>).</p>
+  </footer>
+</body>
+</html>
